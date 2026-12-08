@@ -1,9 +1,18 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { Zap, Shield, Download, Image, FileText, Crown } from 'lucide-react';
+import { Zap, Shield, Download, Image, FileText, Crown, Star, Github } from 'lucide-react';
 
 export function LandingPage() {
+  const [stars, setStars] = useState<number | null>(null);
+  useEffect(() => {
+    fetch('https://api.github.com/repos/Saladin034/Xevli')
+      .then((r) => r.json())
+      .then((d) => { if (typeof d.stargazers_count === 'number') setStars(d.stargazers_count); })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
@@ -76,9 +85,44 @@ export function LandingPage() {
         </div>
       </section>
 
+      <section className="max-w-7xl mx-auto px-6 py-12">
+        <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700/60 bg-gradient-to-br from-primary-600/10 via-gray-50 to-gray-100 dark:from-primary-900/30 dark:via-gray-900 dark:to-gray-900 p-8 md:p-12 text-center">
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-primary-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-500/10 border border-primary-500/20 mb-4">
+              <Star className="h-7 w-7 text-primary-600 dark:text-primary-400" />
+            </div>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">Like Xevli? Give us a Star!</h2>
+            <p className="text-gray-600 dark:text-gray-300 max-w-xl mx-auto mb-6">
+              Enjoying free file conversions? Support Xevli by starring our GitHub repository. Your support helps more people discover Xevli and keeps the project growing.
+            </p>
+            <div className="flex items-center justify-center gap-4 flex-wrap">
+              <a href="https://github.com/Saladin034/Xevli" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="group">
+                  <Github className="h-5 w-5 mr-2" />
+                  Star Xevli on GitHub
+                </Button>
+              </a>
+              {stars !== null && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-sm text-gray-700 dark:text-gray-300">
+                  <Star className="h-4 w-4 text-yellow-500" />
+                  {stars.toLocaleString()} stars
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-8 mt-12">
-        <div className="max-w-7xl mx-auto px-6 text-center text-gray-500 dark:text-gray-400">
+        <div className="max-w-7xl mx-auto px-6 text-center text-gray-500 dark:text-gray-400 space-y-2">
           <p>&copy; 2026 Xevli. All rights reserved.</p>
+          <p>
+            <a href="https://github.com/Saladin034/Xevli" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-primary-600 dark:text-primary-400 hover:underline">
+              <Star className="h-4 w-4" />
+              Star Xevli on GitHub
+            </a>
+          </p>
         </div>
       </footer>
       <footer className="border-t border-gray-200 dark:border-gray-700/60 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
