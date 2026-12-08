@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://xevli.vercel.app/</loc></url>
+  <url><loc>https://xevli.vercel.app/dashboard</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/jpg-to-png</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/png-to-jpg</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/png-to-webp</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/webp-to-png</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/jpg-to-webp</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/webp-to-jpg</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/compress</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/image/resize</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/pdf</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/pdf/images-to-pdf</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/pdf/pdf-merger</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/pdf/pdf-extractor</loc></url>
+  <url><loc>https://xevli.vercel.app/tools/pdf/pdf-to-images</loc></url>
+</urlset>

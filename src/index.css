@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: var(--font-family-sans);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.2s ease-out;
+}
+
+/* === Xevli Laser Hover Effects === */
+
+/* Card laser hover */
+.laser-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.laser-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent 0deg, #3b82f6 60deg, transparent 120deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: laser-rotate 3s linear infinite;
+  pointer-events: none;
+}
+.laser-card:hover::before,
+.laser-card:focus-within::before {
+  opacity: 1;
+}
+.laser-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .laser-card::before { animation: none; }
+  .laser-card:hover { transform: none; }
+}
+
+/* Button laser hover */
+.laser-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.laser-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.15), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.laser-button:hover::after {
+  left: 100%;
+}
+.laser-button:hover {
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Sidebar nav laser */
+.laser-nav {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.laser-nav::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: #3b82f6;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+  transition: height 0.2s ease;
+}
+.laser-nav:hover::before {
+  height: 60%;
+}
+.laser-nav:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+@keyframes laser-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Cursor light effect (JS-driven via --mx/--my custom props) */
+.cursor-light {
+  position: relative;
+}
+.cursor-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.cursor-light:hover::after {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .cursor-light::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-light::after { display: none; }
+}
